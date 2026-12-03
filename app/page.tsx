@@ -1,69 +1,118 @@
-import Image from "next/image";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import Hero from "@/components/Hero";
+import Coverflow from "@/components/Coverflow";
+import SectionHeading from "@/components/SectionHeading";
+import WordReveal from "@/components/WordReveal";
+import FeatureCards from "@/components/FeatureCards";
+import StatsCounter from "@/components/StatsCounter";
+import FleetGrid from "@/components/FleetGrid";
+import QuoteBand from "@/components/QuoteBand";
+import Testimonials from "@/components/Testimonials";
+import FaqAccordion from "@/components/FaqAccordion";
+import FinalCta from "@/components/FinalCta";
+import Ornament from "@/components/Ornament";
+import Reveal from "@/components/Reveal";
+import JsonLd from "@/components/JsonLd";
+import { seoTitle, site } from "@/data/site";
+import { coverflow } from "@/data/gallery";
+import { stats } from "@/data/stats";
+import { trucks } from "@/data/trucks";
+import { reviews } from "@/data/reviews";
+import { faqs } from "@/data/faqs";
+
+export const metadata: Metadata = {
+  title: { absolute: seoTitle("Home") },
+  alternates: { canonical: "/" },
+};
+
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+};
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <>
+      <JsonLd data={faqLd} />
+      <Hero />
+
+      {/* 2. Coverflow */}
+      <section className="section overflow-hidden">
+        <SectionHeading eyebrow="Recent baraats" line1="Swipe through the celebrations" />
+        <div className="mt-14">
+          <Coverflow images={coverflow} />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* 3. Why Harsh */}
+      <section className="section">
+        <div className="container-x">
+          <Reveal>
+            <Ornament align="left" />
+            <p className="eyebrow mb-6">Why Harsh</p>
+          </Reveal>
+          <WordReveal line1="Others play music." line2="We move the whole party." />
+          <Reveal className="mt-10 max-w-[60ch]">
+            <p className="text-[18px] leading-relaxed text-body md:text-[20px]">
+              The baraat lasts an hour, but the video stays in the family forever. Every truck is built and run by Harsh&apos;s own team in {site.city}, so the lights, sound and dhol hit exactly when the groom steps out.
+            </p>
+          </Reveal>
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* 4. Features */}
+      <section className="section pt-0 lg:pt-0">
+        <div className="container-x">
+          <SectionHeading eyebrow="What you get" line1="Everything a baraat needs." line2="All on one truck." align="left" />
+          <FeatureCards />
+        </div>
+      </section>
+
+      {/* 5. Stats */}
+      <section className="bg-band border-y border-line py-20 md:py-24">
+        <div className="container-x">
+          <StatsCounter stats={stats} />
+        </div>
+      </section>
+
+      {/* 6. Fleet preview */}
+      <section className="section">
+        <div className="container-x">
+          <SectionHeading eyebrow="Choose your ride" line1="Five trucks." line2="One for every kind of groom." align="left">
+            <Link href="/experiences" className="mt-6 inline-flex items-center gap-2 text-[15px] font-semibold text-accent underline-offset-4 hover:underline">
+              Compare all trucks <ArrowRight size={16} />
+            </Link>
+          </SectionHeading>
+          <div className="mt-14">
+            <FleetGrid trucks={trucks} />
+          </div>
+        </div>
+      </section>
+
+      {/* 7. Quote band */}
+      <QuoteBand line1="Nobody remembers the menu." line2="Everyone remembers the entry." attribution="What families tell us after every wedding" />
+
+      {/* 8. Testimonials */}
+      <section className="section overflow-hidden">
+        <div className="container-x">
+          <SectionHeading eyebrow="Straight from the families" line1="Kind words" line2="from our grooms." />
+          <Testimonials reviews={reviews} />
+        </div>
+      </section>
+
+      {/* 9. FAQ */}
+      <section className="section bg-band border-y border-line">
+        <div className="container-x">
+          <SectionHeading eyebrow="Before you book" line1="Got questions?" line2="We've got answers." />
+          <FaqAccordion faqs={faqs} />
+        </div>
+      </section>
+
+      {/* 10. Final CTA */}
+      <FinalCta />
+    </>
   );
 }
