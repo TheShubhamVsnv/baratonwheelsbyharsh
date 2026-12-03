@@ -6,6 +6,7 @@ import { ArrowRight, Truck } from "lucide-react";
 import { site } from "@/data/site";
 import { waLink, waMessages } from "@/lib/whatsapp";
 import Photo from "./Photo";
+import HeroSparks from "./HeroSparks";
 import { EASE } from "./Reveal";
 
 const up = (i: number) => ({
@@ -25,6 +26,7 @@ export default function Hero() {
       <div className="hero-scrim absolute inset-0" />
       <div className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-bg to-transparent" />
       <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-bg to-transparent" />
+      <HeroSparks />
 
       <div className="container-x relative z-10 pb-24 pt-32">
         <h1 className="sr-only">

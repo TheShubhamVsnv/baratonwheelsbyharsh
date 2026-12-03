@@ -18,7 +18,7 @@ export default function Testimonials({ reviews }: { reviews: Review[] }) {
             {r.photo ? (
               <Photo src={r.photo} alt={r.names} width={44} height={44} className="h-11 w-11 !rounded-full object-cover" />
             ) : (
-              <span className="grid h-11 w-11 place-items-center rounded-full bg-[var(--btn-grad)] font-serif text-lg font-semibold text-[var(--btn-text)]" aria-hidden="true">
+              <span className="grid h-11 w-11 place-items-center rounded-full [background:var(--btn-grad)] font-serif text-lg font-semibold text-[var(--btn-text)]" aria-hidden="true">
                 {r.names.replace(/[^A-Za-z]/g, "").charAt(0) || "♥"}
               </span>
             )}

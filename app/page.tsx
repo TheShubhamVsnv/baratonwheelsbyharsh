@@ -12,6 +12,8 @@ import QuoteBand from "@/components/QuoteBand";
 import Testimonials from "@/components/Testimonials";
 import FaqAccordion from "@/components/FaqAccordion";
 import FinalCta from "@/components/FinalCta";
+import NameInLights from "@/components/NameInLights";
+import ProcessionTimeline from "@/components/ProcessionTimeline";
 import Ornament from "@/components/Ornament";
 import Reveal from "@/components/Reveal";
 import JsonLd from "@/components/JsonLd";
@@ -71,12 +73,18 @@ export default function Home() {
         </div>
       </section>
 
+      {/* 4b. Interactive LED name board */}
+      <NameInLights />
+
       {/* 5. Stats */}
       <section className="bg-band border-y border-line py-20 md:py-24">
         <div className="container-x">
           <StatsCounter stats={stats} />
         </div>
       </section>
+
+      {/* 5b. Procession timeline */}
+      <ProcessionTimeline />
 
       {/* 6. Fleet preview */}
       <section className="section">

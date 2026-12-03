@@ -11,6 +11,8 @@ export const waMessages = {
     `Hi Harsh! I'm interested in the "${truck}" truck for my baraat. Can you share the price and availability? Date: ____ , Venue: ____`,
   addons: () =>
     `Hi Harsh! I'd like to plan some add-ons for my baraat (pyros, CO2, name board, dhol etc.). Date: ____ , Venue: ____`,
+  nameBoard: (text: string, style: string) =>
+    `Hi Harsh! I designed my LED name board on your website: "${text}" (${style} style). I'd like it on the truck for my baraat. Date: ____ , Venue: ____`,
   contact: (d: { name: string; date: string; city: string; truck: string; notes: string }) =>
     [
       `Hi Harsh! New baraat enquiry from the website:`,
