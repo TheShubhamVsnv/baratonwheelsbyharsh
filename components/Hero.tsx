@@ -16,19 +16,21 @@ const up = (i: number) => ({
 
 export default function Hero() {
   return (
-    <section className="theme-dark-band relative flex min-h-[100svh] items-center overflow-hidden bg-[#0d0508]">
+    <section className="relative flex min-h-[100svh] items-center overflow-hidden bg-bg">
       {/* TODO(Harsh): replace /images/hero.svg with a night photo (<250KB) or swap for a muted <video> loop */}
       <motion.div className="absolute inset-0" initial={{ scale: 1.1 }} animate={{ scale: 1 }} transition={{ duration: 2, ease: EASE }}>
-        <Photo src="/images/hero.svg" alt="" fill priority sizes="100vw" className="object-cover" />
+        <Photo src="/images/hero.svg" alt="" fill priority sizes="100vw" className="object-cover object-[70%_center] !rounded-none" />
       </motion.div>
-      <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(13,5,8,.94)_0%,rgba(13,5,8,.75)_45%,rgba(13,5,8,.25)_100%)]" />
-      <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#0d0508] to-transparent" />
+      {/* Scrims follow the theme: wine-black at night, warm cream by day, so text always reads */}
+      <div className="hero-scrim absolute inset-0" />
+      <div className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-bg to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-bg to-transparent" />
 
       <div className="container-x relative z-10 pb-24 pt-32">
         <h1 className="sr-only">
           {site.brandName} — Premium LED Baraat Truck &amp; DJ on Wheels in {site.city}
         </h1>
-        <motion.p {...up(0)} className="mb-7 inline-flex items-center gap-2 rounded-full border border-[rgba(255,143,184,.35)] bg-[rgba(255,77,141,.08)] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.26em] text-accent backdrop-blur">
+        <motion.p {...up(0)} className="mb-7 inline-flex items-center gap-2 rounded-full border border-line bg-[var(--glow)] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.26em] text-accent backdrop-blur">
           <Truck size={14} strokeWidth={1.6} /> Harsh&apos;s Baraat Trucks — {site.city}
         </motion.p>
         <p className="h1 max-w-4xl">

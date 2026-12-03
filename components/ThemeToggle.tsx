@@ -15,7 +15,12 @@ export default function ThemeToggle({ className = "" }: { className?: string }) 
   return (
     <button
       type="button"
-      onClick={() => setTheme(isDark ? "light" : "dark")}
+      onClick={() => {
+        const root = document.documentElement;
+        root.classList.add("theme-anim");
+        setTheme(isDark ? "light" : "dark");
+        window.setTimeout(() => root.classList.remove("theme-anim"), 450);
+      }}
       aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
       className={`relative grid h-11 w-11 place-items-center rounded-[12px] border border-line text-accent transition-colors hover:border-accent ${className}`}
     >

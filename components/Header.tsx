@@ -16,7 +16,6 @@ export default function Header() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const overHero = pathname === "/" && !scrolled && !open;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 50);
@@ -43,9 +42,9 @@ export default function Header() {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-40 border-b transition-[background-color,border-color,backdrop-filter] duration-500 ${
+        className={`fixed inset-x-0 top-0 z-[52] border-b transition-[background-color,border-color,backdrop-filter] duration-500 ${
           scrolled && !open ? "border-line bg-[var(--header-bg)] backdrop-blur-xl" : "border-transparent bg-transparent"
-        } ${overHero ? "theme-dark-band !bg-transparent !border-transparent" : ""}`}
+        }`}
       >
         <div className="container-x flex h-20 items-center justify-between gap-6">
           <Logo />
@@ -96,7 +95,7 @@ export default function Header() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.35 }}
-            className="fixed inset-0 z-30 flex flex-col bg-bg px-6 pb-10 pt-28 lg:hidden"
+            className="fixed inset-0 z-[51] flex flex-col bg-bg px-6 pb-10 pt-28 lg:hidden"
           >
             <nav aria-label="Mobile" className="flex flex-col gap-2">
               {nav.map((n, i) => (

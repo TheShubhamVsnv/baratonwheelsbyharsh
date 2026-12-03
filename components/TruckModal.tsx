@@ -6,6 +6,7 @@ import { Check, X } from "lucide-react";
 import type { Truck } from "@/data/trucks";
 import { waLink, waMessages } from "@/lib/whatsapp";
 import Photo from "./Photo";
+import Portal from "./Portal";
 import { WhatsAppIcon } from "./BrandIcons";
 import { EASE } from "./Reveal";
 
@@ -56,6 +57,7 @@ export default function TruckModal({ truck, onClose }: { truck: Truck | null; on
   useFocusTrap(!!truck, ref, close);
 
   return (
+    <Portal>
     <AnimatePresence>
       {truck && (
         <motion.div
@@ -76,14 +78,14 @@ export default function TruckModal({ truck, onClose }: { truck: Truck | null; on
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.97, y: 10 }}
             transition={{ duration: 0.5, ease: EASE }}
-            className="card relative grid h-[100svh] w-full max-w-5xl overflow-y-auto md:h-auto md:max-h-[90vh] md:grid-cols-2 max-md:!rounded-none"
+            className="card relative flex h-[100svh] w-full max-w-5xl flex-col overflow-y-auto md:grid md:h-auto md:max-h-[90vh] md:grid-cols-2 max-md:!rounded-none"
           >
             <button type="button" onClick={close} aria-label="Close" className="absolute right-4 top-4 z-10 grid h-10 w-10 place-items-center rounded-full bg-black/50 text-white backdrop-blur hover:bg-black/70">
               <X size={18} />
             </button>
 
             {/* Slider */}
-            <div className="relative aspect-[4/3] overflow-hidden bg-[#0d0508] md:aspect-auto md:min-h-[520px] md:rounded-l-[6px]">
+            <div className="relative aspect-[4/3] shrink-0 overflow-hidden bg-[#0d0508] md:aspect-auto md:min-h-[520px] md:rounded-l-[6px]">
               <motion.div
                 className="flex h-full"
                 drag="x"
@@ -129,9 +131,9 @@ export default function TruckModal({ truck, onClose }: { truck: Truck | null; on
                   </li>
                 ))}
               </ul>
-              <div className="mt-auto flex flex-wrap gap-3 pt-10">
+              <div className="mt-auto flex flex-col gap-3 pt-10 sm:flex-row">
                 <button type="button" onClick={close} className="btn btn-outline">Close</button>
-                <a href={waLink(waMessages.truck(truck.name))} target="_blank" rel="noopener noreferrer" className="btn btn-primary flex-1">
+                <a href={waLink(waMessages.truck(truck.name))} target="_blank" rel="noopener noreferrer" className="btn btn-primary sm:flex-1">
                   <WhatsAppIcon size={18} /> Book This Truck on WhatsApp
                 </a>
               </div>
@@ -140,5 +142,6 @@ export default function TruckModal({ truck, onClose }: { truck: Truck | null; on
         </motion.div>
       )}
     </AnimatePresence>
+    </Portal>
   );
 }

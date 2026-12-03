@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import type { GalleryImage } from "@/data/gallery";
 import Photo from "./Photo";
+import Portal from "./Portal";
 import { useFocusTrap } from "./TruckModal";
 
 export default function Lightbox({ images, index, setIndex }: { images: GalleryImage[]; index: number | null; setIndex: (i: number | null) => void }) {
@@ -25,6 +26,7 @@ export default function Lightbox({ images, index, setIndex }: { images: GalleryI
   }, [index, go]);
 
   return (
+    <Portal>
     <AnimatePresence>
       {index !== null && (
         <motion.div
@@ -70,5 +72,6 @@ export default function Lightbox({ images, index, setIndex }: { images: GalleryI
         </motion.div>
       )}
     </AnimatePresence>
+    </Portal>
   );
 }

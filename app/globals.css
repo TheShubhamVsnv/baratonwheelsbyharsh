@@ -94,6 +94,18 @@ section,
     border-color 0.3s ease;
 }
 
+/* Added to <html> for ~400ms while switching theme, so every element fades together */
+html.theme-anim *,
+html.theme-anim *::before,
+html.theme-anim *::after {
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    fill 0.3s ease,
+    stroke 0.3s ease !important;
+}
+
 ::selection {
   background: var(--accent-strong);
   color: #fff;
@@ -103,6 +115,22 @@ section,
   outline: 2px solid var(--accent-strong);
   outline-offset: 3px;
   border-radius: 6px;
+}
+
+/* ───────── Hero scrim (theme-aware) ───────── */
+.hero-scrim {
+  background: rgba(255, 247, 239, 0.86);
+}
+.dark .hero-scrim {
+  background: rgba(13, 5, 8, 0.78);
+}
+@media (min-width: 768px) {
+  .hero-scrim {
+    background: linear-gradient(90deg, rgba(255, 247, 239, 0.97) 0%, rgba(255, 247, 239, 0.86) 45%, rgba(255, 247, 239, 0.1) 100%);
+  }
+  .dark .hero-scrim {
+    background: linear-gradient(90deg, rgba(13, 5, 8, 0.94) 0%, rgba(13, 5, 8, 0.75) 45%, rgba(13, 5, 8, 0.25) 100%);
+  }
 }
 
 /* ───────── Typography helpers ───────── */
@@ -172,12 +200,13 @@ section,
   align-items: center;
   justify-content: center;
   gap: 0.55rem;
-  height: 52px;
-  padding-inline: 1.5rem;
+  min-height: 52px;
+  padding: 0.6rem 1.5rem;
   border-radius: 12px;
   font-weight: 600;
   font-size: 15px;
-  white-space: nowrap;
+  line-height: 1.25;
+  text-align: center;
   transition:
     filter 0.3s ease,
     box-shadow 0.3s ease,
@@ -210,9 +239,12 @@ section,
   filter: brightness(1.05);
   box-shadow: 0 10px 30px -8px rgba(37, 211, 102, 0.55);
 }
+.btn svg {
+  flex-shrink: 0;
+}
 .btn-sm {
-  height: 44px;
-  padding-inline: 1.1rem;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
   font-size: 14px;
 }
 
