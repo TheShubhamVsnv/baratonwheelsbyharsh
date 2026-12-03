@@ -35,8 +35,7 @@ export const site = {
     line1: "The groom walks once.",
     line2: "We make sure the whole city sees it.",
   },
-  // TODO(Harsh): replace with Harsh's portrait; until then the brand logo shows.
-  founderPhoto: null as string | null,
+  founderPhoto: "/images/founder.jpg" as string | null,
 };
 
 export const nav = [

@@ -21,7 +21,6 @@ Deploy: push to GitHub → import on Vercel → add the domain `baratonwheelsbyh
 | FAQ answers, esp. price range | `data/faqs.ts` |
 | Add-ons list | `data/addons.ts` |
 | 20–40 gallery photos (3 real so far) | `data/gallery.ts`, `public/images/gallery/` |
-| Founder portrait (logo shows until then) | set `founderPhoto` in `data/site.ts` |
 | Values (3) | `data/copy.ts` |
 
-Logo, favicon, hero and the Double Decker photos are Harsh's own. The `.svg` images in `public/images` are generated placeholders. Drop in real JPG/WebP files and update the paths; `next/image` will serve AVIF/WebP automatically.
+Logo, favicon, hero, founder portrait and the Double Decker photos are Harsh's own. The `.svg` images in `public/images` are generated placeholders. Drop in real JPG/WebP files and update the paths; `next/image` will serve AVIF/WebP automatically.
