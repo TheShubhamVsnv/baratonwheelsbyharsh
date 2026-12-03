@@ -2,7 +2,7 @@ import Link from "next/link";
 import { MapPin, Phone } from "lucide-react";
 import { nav, site } from "@/data/site";
 import { footerDescription } from "@/data/copy";
-import Logo from "./Logo";
+import Image from "next/image";
 import Marquee from "./Marquee";
 import { InstagramIcon } from "./BrandIcons";
 import CopyrightYear from "./CopyrightYear";
@@ -13,7 +13,9 @@ export default function Footer() {
       <Marquee />
       <div className="container-x grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1.3fr]">
         <div>
-          <Logo />
+          <Link href="/" aria-label={`${site.brandName} — home`} className="block w-full max-w-[280px] overflow-hidden rounded-[8px] shadow-[0_0_0_1px_rgba(212,175,55,.3)]">
+            <Image src={site.logoFull} alt={`${site.brandName} logo`} width={512} height={286} className="h-auto w-full" />
+          </Link>
           <p className="mt-5 max-w-sm text-[15px] leading-relaxed text-body">{footerDescription}</p>
           <div className="mt-6 flex gap-3">
             <a href={site.instagramUrl} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="grid h-11 w-11 place-items-center rounded-full border border-line text-accent transition-colors hover:border-accent">
@@ -53,7 +55,7 @@ export default function Footer() {
                 {site.address}
               </a>
             </li>
-            <li className="text-muted">Serving {site.serviceCities.join(" · ")}</li>
+            <li className="text-muted">Serving {site.serviceCities.join(" · ")} and {site.serviceArea.toLowerCase()}</li>
           </ul>
         </div>
       </div>

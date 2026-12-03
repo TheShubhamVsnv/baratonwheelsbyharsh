@@ -50,11 +50,16 @@ export default function AboutPage() {
             </div>
           </Reveal>
           <Reveal delay={0.15} className="card overflow-hidden">
-            <div className="relative aspect-[3/4]">
-              <Photo src={site.founderPhoto} alt={`${site.ownerName}, founder of ${site.brandName}`} fill priority sizes="(max-width:1024px) 100vw, 480px" className="object-cover" />
+            <div className="relative aspect-[3/4] overflow-hidden rounded-[6px] bg-[#0e162c]">
+              {site.founderPhoto ? (
+                <Photo src={site.founderPhoto} alt={`${site.ownerFullName}, founder of ${site.brandName}`} fill priority sizes="(max-width:1024px) 100vw, 480px" className="object-cover" />
+              ) : (
+                // Until Harsh's portrait arrives, the brand logo fills the card on its own navy.
+                <Photo src={site.logoFull} alt={`${site.brandName} logo`} fill priority sizes="(max-width:1024px) 100vw, 480px" className="object-contain !rounded-none pb-24" />
+              )}
               <div className="absolute inset-x-0 bottom-0 rounded-b-[6px] bg-gradient-to-t from-black/85 to-transparent p-7 pt-24">
                 <p className="caps text-[#ff8fb8]">Founder</p>
-                <p className="mt-1 font-serif text-[34px] font-semibold text-white">{site.ownerName}</p>
+                <p className="mt-1 font-serif text-[34px] font-semibold leading-tight text-white">{site.ownerFullName}</p>
               </div>
             </div>
           </Reveal>
@@ -79,7 +84,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <QuoteBand line1={site.founderQuote.line1} line2={site.founderQuote.line2} attribution={site.ownerName.toUpperCase()} />
+      <QuoteBand line1={site.founderQuote.line1} line2={site.founderQuote.line2} attribution={site.ownerFullName.toUpperCase()} />
     </>
   );
 }

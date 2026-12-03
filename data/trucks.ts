@@ -1,4 +1,5 @@
 // TODO(Harsh): replace names, descriptions, inclusions and photos with the real packages.
+// The Double Decker uses Harsh's real truck photos; the rest still use placeholders.
 export type Truck = {
   slug: string;
   tag: string;
@@ -11,6 +12,24 @@ export type Truck = {
 const img = (n: number) => `/images/trucks/truck-${n}.svg`;
 
 export const trucks: Truck[] = [
+  {
+    slug: "double-decker-thunder",
+    tag: "Our flagship",
+    name: "Double Decker Baraat on Wheels",
+    description:
+      "Two floors, DJ booth on top, LED walls all around and pyros on the drop. The tallest stage on the road.",
+    included: [
+      "Two-floor stage truck",
+      "DJ booth on the top deck",
+      "LED walls on all sides",
+      "4 live dholis",
+      "6 cold fire guns",
+      "2 CO2 guns",
+      "Name LED screen",
+      "Genset",
+    ],
+    images: ["/images/trucks/double-decker-night.jpg", "/images/trucks/double-decker-day.jpg", img(3)],
+  },
   {
     slug: "rajwada-classic",
     tag: "Old-school royal",
@@ -46,24 +65,6 @@ export const trucks: Truck[] = [
       "Trained crew",
     ],
     images: [img(2), img(5), img(3)],
-  },
-  {
-    slug: "double-decker-thunder",
-    tag: "Our biggest",
-    name: "Double Decker Thunder",
-    description:
-      "Two floors, DJ booth on top, LED walls all around and pyros on the drop. The tallest stage on the road.",
-    included: [
-      "Two-floor stage truck",
-      "DJ booth on the top deck",
-      "LED walls on all sides",
-      "4 live dholis",
-      "6 cold fire guns",
-      "2 CO2 guns",
-      "Name LED screen",
-      "Genset",
-    ],
-    images: [img(3), img(1), img(5)],
   },
   {
     slug: "royal-single-deck",

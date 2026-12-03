@@ -5,10 +5,12 @@
 
 export const site = {
   brandName: "Luxury Baraat by Harsh",
-  ownerName: "Harsh",
+  ownerName: "Harsh", // short name used in buttons ("Talk to Harsh")
+  ownerFullName: "Harsh Singh Rajput",
   tagline: "Your baraat deserves a stage. We bring it to your gate.",
   city: "Ajmer",
-  serviceCities: ["Ajmer", "Pushkar", "Jaipur"],
+  serviceCities: ["Ajmer", "Pushkar", "Jaipur", "Udaipur", "Jodhpur", "Kishangarh"],
+  serviceArea: "All of Rajasthan",
   whatsappNumber: "918824693793", // digits only, with country code
   phone: "+91 88246 93793",
   phoneHref: "tel:+918824693793",
@@ -21,8 +23,8 @@ export const site = {
   url: "https://baratonwheelsbyharsh.com",
   // TODO(Harsh): replace with real coordinates of the address
   geo: { lat: 26.4499, lng: 74.6399 },
-  // Set to a path like "/images/logo.svg" when Harsh has a logo.
-  logo: null as string | null,
+  logo: "/images/logo-badge.png", // emblem from Harsh's logo; full logo at /images/logo-full.jpg
+  logoFull: "/images/logo-full.jpg",
   defaultTheme: "system" as "light" | "dark" | "system",
   founderStory: [
     // TODO(Harsh): replace with Harsh's own 3–4 line story.
@@ -33,7 +35,8 @@ export const site = {
     line1: "The groom walks once.",
     line2: "We make sure the whole city sees it.",
   },
-  founderPhoto: "/images/founder.svg",
+  // TODO(Harsh): replace with Harsh's portrait; until then the brand logo shows.
+  founderPhoto: null as string | null,
 };
 
 export const nav = [

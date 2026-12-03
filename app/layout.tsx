@@ -23,7 +23,7 @@ const manrope = Manrope({
   display: "swap",
 });
 
-const description = `${site.brandName}: LED baraat trucks, double decker DJ trucks, DJ on wheels, live dhol and cold pyros for a grand baraat entry in ${site.city}, ${site.serviceCities.filter((c) => c !== site.city).join(" and ")}. Book on WhatsApp.`;
+const description = `${site.brandName}: LED baraat trucks, double decker DJ trucks, DJ on wheels, live dhol and cold pyros for a grand baraat entry in ${site.city}, ${site.serviceCities.filter((c) => c !== site.city).join(", ")} and across Rajasthan. Book on WhatsApp.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -53,9 +53,10 @@ const localBusiness = {
   image: `${site.url}/opengraph-image`,
   address: { "@type": "PostalAddress", streetAddress: site.address, addressLocality: site.city, addressRegion: "Rajasthan", addressCountry: "IN" },
   geo: { "@type": "GeoCoordinates", latitude: site.geo.lat, longitude: site.geo.lng },
-  areaServed: site.serviceCities.map((c) => ({ "@type": "City", name: c })),
+  areaServed: [...site.serviceCities.map((c) => ({ "@type": "City", name: c })), { "@type": "State", name: "Rajasthan" }],
+  logo: `${site.url}${site.logoFull}`,
   sameAs: [site.instagramUrl],
-  founder: { "@type": "Person", name: site.ownerName },
+  founder: { "@type": "Person", name: site.ownerFullName },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

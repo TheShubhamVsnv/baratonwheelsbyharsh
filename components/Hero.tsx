@@ -18,9 +18,9 @@ const up = (i: number) => ({
 export default function Hero() {
   return (
     <section className="relative flex min-h-[100svh] items-center overflow-hidden bg-bg">
-      {/* TODO(Harsh): replace /images/hero.svg with a night photo (<250KB) or swap for a muted <video> loop */}
+      {/* Harsh's double decker truck at night. Swap for a muted <video> loop later if wanted. */}
       <motion.div className="absolute inset-0" initial={{ scale: 1.1 }} animate={{ scale: 1 }} transition={{ duration: 2, ease: EASE }}>
-        <Photo src="/images/hero.svg" alt="" fill priority sizes="100vw" className="object-cover object-[70%_center] !rounded-none" />
+        <Photo src="/images/trucks/double-decker-night.jpg" alt="" fill priority quality={80} sizes="100vw" className="object-cover object-[75%_center] !rounded-none" />
       </motion.div>
       {/* Scrims follow the theme: wine-black at night, warm cream by day, so text always reads */}
       <div className="hero-scrim absolute inset-0" />

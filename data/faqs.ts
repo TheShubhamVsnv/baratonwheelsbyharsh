@@ -20,7 +20,7 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: `Do you travel outside ${site.city}?`,
-    a: `Yes. We regularly cover ${site.serviceCities.join(", ")}. For other cities, message us with your venue and we'll share a plan including travel.`,
+    a: `Yes. We regularly cover ${site.serviceCities.join(", ")} and travel across Rajasthan. Message us your venue and we'll share a plan including travel.`,
   },
   {
     q: "How do we get the price?",

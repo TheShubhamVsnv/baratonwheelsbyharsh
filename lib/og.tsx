@@ -36,7 +36,7 @@ export function renderOg(line1: string, line2: string, eyebrow: string) {
           {line2}
         </div>
         <div style={{ display: "flex", marginTop: "auto", fontSize: 26, color: "#a3a3a3", fontFamily: "sans-serif" }}>
-          {site.brandName} · {site.serviceCities.join(" · ")} · {site.domain}
+          {site.brandName} · Across Rajasthan · {site.domain}
         </div>
       </div>
     ),

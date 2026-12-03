@@ -19,7 +19,7 @@ export default function ContactPage() {
     { Icon: Phone, label: "Phone", value: site.phone, href: site.phoneHref },
     { Icon: InstagramIcon, label: "Instagram", value: site.instagramHandle, href: site.instagramUrl },
     { Icon: MapPin, label: "Address", value: site.address, href: site.mapsUrl },
-    { Icon: Route, label: "Service Area", value: site.serviceCities.join(" · ") },
+    { Icon: Route, label: "Service Area", value: `${site.serviceCities.join(" · ")} · ${site.serviceArea}` },
   ];
   return (
     <>

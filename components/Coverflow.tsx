@@ -7,7 +7,7 @@ import type { GalleryImage } from "@/data/gallery";
 import Photo from "./Photo";
 
 export default function Coverflow({ images }: { images: GalleryImage[] }) {
-  const [active, setActive] = useState(Math.floor(images.length / 2) - 1);
+  const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const reduce = useReducedMotion();
   const wheelLock = useRef(0);
